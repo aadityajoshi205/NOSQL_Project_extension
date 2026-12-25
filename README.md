@@ -12,6 +12,7 @@
 9. [Limitations and Notes](#limitation-and-notes)
 10. [Challenges faced and solutions used to solve them](#challenges-faced-and-solutions-used-to-solve-them)
 11. [Flowchart of the design of the system](#flowchart-of-the-design-of-the-system)
+12. [Future work](#future-work)
 
 ## Overview
 
@@ -218,3 +219,9 @@ flowchart TD
     RAM2 --> OPLOG
     RAMn --> OPLOG
 ```
+
+## Future work:
+- If we use an oplogs file, with timestamp (date + time) for every operation recorded in it, then we can use binary search to find the operation done at the given timestamp.
+- This functionality can be viewed as a search functionality, that can be used to search what operation was done at a given timestamp.
+- However, this functionality will require the oplogs file to have a timestamp associated with every operation recorded in it. We can use the fact that the timestamps will be in an ascending order from the top of the oplogs file to the bottom. Thus, we can use binary search to search what operation was done at a given timestamp in $O(\log n)$ time complexity instead of checking all timestamps in $O(n)$ time complexity.
+- The binary search function that takes a file path and a timestamp string as inputs and gives the operation associated with that timestamp as the output, if any, otherwise the output is None. 
